@@ -1,13 +1,13 @@
 # MiraCollectors
 
-## Downloads by Minecraft version
+## Downloads and compatibility
 
-| Paper server | Java | Final JAR | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | Java 17 | `MiraCollectors_1.18.2.jar` | [Download legacy JAR](https://github.com/FiveSOCE/Mira-Collectors/releases/download/dev-1.18.2/MiraCollectors_1.18.2.jar) |
-| **1.21.11–26.2** | Java 21 baseline; 26.2 server may require Java 25 | `MiraCollectors_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Collectors/releases/download/compat-modern-1.21.11-26.2/MiraCollectors_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraCollectors_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Collectors/releases/download/dev-1.18.2/MiraCollectors_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCollectors_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Collectors/releases/download/compat-modern-1.21.11-26.2/MiraCollectors_1.21.11-26.2.jar) |
 
-Both JARs are published GitHub release assets following successful compilation. **Runtime validation and 1.19–1.21.10 compatibility tests are outstanding.** Install only one Collector JAR per server.
+Install only one versioned JAR. A successful compilation is not a guarantee of in-game feature compatibility.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Collectors/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Collectors) · [All releases](https://github.com/FiveSOCE/Mira-Collectors/releases)
 
@@ -120,14 +120,6 @@ Administrative grants and collector place/break/mode/upgrade changes are written
 ## Configuration
 
 `config.yml` controls the collector tick interval, maximum filter-material count and optional successful-sale auditing.
-
-## Building
-
-```bash
-gradle clean build
-```
-
-The output JAR is created in `build/libs/`.
 
 ## MiraCosmetics Audio Integration (0.1.2)
 
