@@ -47,7 +47,7 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.*;
 
-public final class MiraCollectorsPlugin extends JavaPlugin implements Listener {
+public class MiraCollectorsPlugin extends JavaPlugin implements Listener {
     private static final long UPGRADE_COST = 100_000L;
     private static final int MAX_TYPES = 54;
 
@@ -76,15 +76,15 @@ public final class MiraCollectorsPlugin extends JavaPlugin implements Listener {
         saveDefaultConfig();
         core = MiraCoreProvider.require();
 
-        itemKey = new NamespacedKey(this, "collector_item");
-        collectorIdKey = new NamespacedKey(this, "collector_id");
-        ownerKey = new NamespacedKey(this, "owner");
-        factionKey = new NamespacedKey(this, "faction_id");
-        levelKey = new NamespacedKey(this, "level");
-        modeKey = new NamespacedKey(this, "mode");
-        filterKey = new NamespacedKey(this, "filters");
-        hologramKey = new NamespacedKey(this, "collector_hologram");
-        mobDropKey = new NamespacedKey(this, "mob_drop");
+        itemKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:collector_item"));
+        collectorIdKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:collector_id"));
+        ownerKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:owner"));
+        factionKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:faction_id"));
+        levelKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:level"));
+        modeKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:mode"));
+        filterKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:filters"));
+        hologramKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:collector_hologram"));
+        mobDropKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miracollectors:mob_drop"));
 
         file = new File(getDataFolder(), "collectors.yml");
         load();
@@ -110,7 +110,7 @@ public final class MiraCollectorsPlugin extends JavaPlugin implements Listener {
         getServer().getScheduler().runTaskTimer(this, this::tick, 20L, interval);
         getServer().getScheduler().runTask(this, this::reconcileHolograms);
 
-        getLogger().info("MiraCollectors v" + getPluginMeta().getVersion()
+        getLogger().info("ValkyriaCollectors v" + getPluginMeta().getVersion()
                 + " enabled with " + collectors.size() + " persisted collector(s).");
     }
 

@@ -1,21 +1,21 @@
-# MiraCollectors
+# ValkyriaCollectors
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraCollectors_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Collectors/releases/download/dev-1.18.2/MiraCollectors_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCollectors_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Collectors/releases/download/compat-modern-1.21.11-26.2/MiraCollectors_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraCollectors_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Collectors/releases/download/dev-1.18.2/MiraCollectors_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCollectors_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Collectors/actions) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Collectors/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Collectors) · [All releases](https://github.com/FiveSOCE/Mira-Collectors/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Collectors/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Collectors) · [All releases](https://github.com/FiveSOCE/Valkyria-Collectors/releases)
 
-## What MiraCollectors does
+## What ValkyriaCollectors does
 
-MiraCollectors provides faction-claimed chunk collectors. An administered collector item can be placed only in an eligible faction claim, receives a persistent identifier, and automatically gathers eligible dropped items within its chunk. Upgradable virtual storage capacity, material filters, protected access and configurable automatic SELL mode support Factions grinder farms. It integrates with faction banks, the Vault economy, MiraShop pricing and the MiraCore services API.
+ValkyriaCollectors provides faction-claimed chunk collectors. An administered collector item can be placed only in an eligible faction claim, receives a persistent identifier, and automatically gathers eligible dropped items within its chunk. Upgradable virtual storage capacity, material filters, protected access and configurable automatic SELL mode support Factions grinder farms. It integrates with faction banks, the Vault economy, MiraShop pricing and the MiraCore services API.
 
 ## Dependencies
 
@@ -43,9 +43,9 @@ MiraCollectors provides faction-claimed chunk collectors. An administered collec
 
 Collectors now cover exactly the chunk they are placed in. Storage is virtual/backend-counted with capacities of 1,728, 10,000, 50,000, 100,000 and 500,000 items for levels 1-5. Each upgrade costs $100,000, charged from the faction bank first when it can cover the full amount and otherwise from the upgrading player. Collectors may only be placed in the player's own faction claim, retain their level when broken/re-placed, clear stored contents on break, and show a live TextDisplay hologram with level and capacity/FULL status.
 
-# MiraCollectors
+# ValkyriaCollectors
 
-MiraCollectors provides protected persistent collection barrels for the Mira Paper server suite. Collectors gather nearby dropped items into physical storage or automatically sell safe eligible drops using current MiraShop pricing.
+ValkyriaCollectors provides protected persistent collection barrels for the Mira Paper server suite. Collectors gather nearby dropped items into physical storage or automatically sell safe eligible drops using current MiraShop pricing.
 
 ## Dependencies and installation
 
@@ -87,7 +87,7 @@ If Vault rejects the payout, the dropped item remains in the world.
 
 ## Physical Protection
 
-MiraCollectors protects managed collector barrels against:
+ValkyriaCollectors protects managed collector barrels against:
 
 - non-owner interaction/breaking
 - hopper inventory movement
@@ -145,3 +145,7 @@ Collectors now support persistent owner-controlled material whitelists.
 Successful Collector SELL audio is now environmental rather than owner-only.
 
 Every opted-in player within **32 blocks (two chunks)** of the Collector sale location hears the sound. MiraCosmetics' existing per-player `collector_sale` cooldown still prevents rapid farm spam.
+
+## Migration compatibility
+
+Legacy `miracollectors` persistent metadata, collector IDs, storage, owner/faction records, Java API and events are retained. Existing data is copied without overwriting files. Conflicting initial collector databases block migration. Back up both directories and never install both JARs. Verify stored items and existing placed collectors before production deployment.

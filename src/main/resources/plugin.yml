@@ -1,6 +1,7 @@
-name: MiraCollectors
+name: ValkyriaCollectors
+provides: [MiraCollectors]
 version: ${version}
-main: gg.mira.collectors.MiraCollectorsPlugin
+main: gg.valkyria.collectors.ValkyriaCollectorsPlugin
 api-version: '1.21'
 author: FiveSOCE
 description: Chunk-bound faction collectors with virtual high-capacity storage.
@@ -14,3 +15,13 @@ commands:
 permissions:
   miracollectors.use: {default: true}
   miracollectors.admin: {default: op}
+
+  valkyriacollectors.use:
+    default: false
+    children:
+      miracollectors.use: true
+
+  valkyriacollectors.admin:
+    default: false
+    children:
+      miracollectors.admin: true
