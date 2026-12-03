@@ -5,9 +5,9 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraCollectors_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Collectors/releases/download/dev-1.18.2/MiraCollectors_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCollectors_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Collectors/actions) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCollectors_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Collectors/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCollectors_1.21.11-26.3.jar) |
 
-**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
+**Build status:** Modern build passed ([CI run 47096145671](https://github.com/FiveSOCE/Valkyria-Collectors/actions/runs/47096145671), source `0b32f10`). Published JAR SHA-256: `9db458b142fa309074af68698d1342e832ab9b64cd3c2a407cb251032f767201`. Live integration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
@@ -149,3 +149,9 @@ Every opted-in player within **32 blocks (two chunks)** of the Collector sale lo
 ## Migration compatibility
 
 Legacy `miracollectors` persistent metadata, collector IDs, storage, owner/faction records, Java API and events are retained. Existing data is copied without overwriting files. Conflicting initial collector databases block migration. Back up both directories and never install both JARs. Verify stored items and existing placed collectors before production deployment.
+
+## Seasons integration (modern build)
+
+Clears collector records and stored items; physical blocks revert with seasonal worlds.
+
+Use only on a disposable staging server until full integration testing passes.
